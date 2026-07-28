@@ -13,11 +13,14 @@ to [Build apps with FreeRTOS for the Dev Board Micro](https://coral.ai/docs/dev-
 which requires about 2.5 GB.
 
 
-## 1. Clone this project and submodules
+## 1. Clone this project and coralmicro next to it
 
 ```bash
-git clone --recurse-submodules -j8 https://github.com/google-coral/coralmicro-out-of-tree-sample
+git clone https://github.com/google-coral/coralmicro-out-of-tree-sample
+git clone https://github.com/google-coral/coralmicro ../coralmicro
 ```
+
+The build uses `../coralmicro` by default. To use a different local checkout pass `-DCORALMICRO_DIR=/path/to/coralmicro` to CMake.
 
 ## 2. Build the project
 
@@ -36,7 +39,7 @@ To maximize your CPU usage, replace `-j8` with either `-j$(nproc)` on Linux or
 ## 3. Flash it to your board
 
 ```bash
-python3 coralmicro/scripts/flashtool.py --build_dir out --elf_path out/coralmicro-app
+python3 ../coralmicro/scripts/flashtool.py --build_dir out --elf_path out/coralmicro-app
 ```
 
 Anytime you make changes to the code, rebuild it with the `make` command and flash it again.

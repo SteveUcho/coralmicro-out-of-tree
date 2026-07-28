@@ -18,11 +18,33 @@
 #include "third_party/freertos_kernel/include/FreeRTOS.h"
 #include "third_party/freertos_kernel/include/task.h"
 
+// Blinks the green User LED.
+// As a best practice, the Status LED also turns on to indicate board power.
+//
+// To build and flash from coralmicro root:
+//    bash build.sh
+//    python3 scripts/flashtool.py -e blink_led
+
+namespace coralmicro {
+namespace {
+// [start-sphinx-snippet:blink-led]
+[[noreturn]] void Main() {
+  printf("Blink LED Example!\r\n");
+  // Turn on Status LED to show the board is on.
+  LedSet(Led::kStatus, true);
+
+  bool on = true;
+  while (true) {
+    on = !on;
+    LedSet(Led::kUser, on);
+    vTaskDelay(pdMS_TO_TICKS(500));
+  }
+}
+// [end-sphinx-snippet:blink-led]
+}  // namespace
+}  // namespace coralmicro
+
 extern "C" [[noreturn]] void app_main(void *param) {
   (void)param;
-  // Turn on Status LED to show the board is on.
-  LedSet(coralmicro::Led::kStatus, true);
-
-  printf("Hello out-of-tree world!\r\n");
-  vTaskSuspend(nullptr);
+  coralmicro::Main();
 }
